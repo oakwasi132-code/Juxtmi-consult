@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ellis Memorial School - Admin Ecosystem</title>
+    <!-- Google Fonts for Premium Feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Dashboard Iconography -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- Global Setup & Typography --- */
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --success: #16a34a;
+            --danger: #dc2626;
+            --slate-50: #f8fafc;
+            --slate-100: #f1f5f9;
+            --slate-200: #e2e8f0;
+            --slate-300: #cbd5e1;
+            --slate-400: #94a3b8;
+            --slate-600: #475569;
+            --slate-700: #334155;
+            --slate-800: #1e293b;
+            --slate-900: #0f172a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            overflow-x: hidden;
+            background: var(--slate-100);
+            color: var(--slate-800);
+            min-height: 100vh;
+        }
+
+        /* --- Premium Background Animation --- */
+        .motion-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #f8fafc 25%, #e2e8f0 50%, #f1f5f9 75%, #ffffff 100%);
+            background-size: 400% 400%;
+            animation: cloudMovement 20s ease-in-out infinite;
+        }
+
+        @keyframes cloudMovement {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Navigation Bar --- */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            padding: 0.8rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .school-logo-img {
+            width: 42px;
+            height: 42px;
+            object-fit: contain;
+            border-radius: 8px;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            padding: 2px;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .social-link-icon {
+            color: var(--slate-400);
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        .social-link-icon:hover { transform: translateY(-2px); }
+        .fa-whatsapp:hover { color: #25d366; }
+        .fa-facebook:hover { color: #1877f2; }
+        .fa-tiktok:hover { color: #000000; }
+
+        .network-badge {
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.025em;
+        }
+        .online-mode { background: rgba(34, 197, 94, 0.1); color: #16a34a; border: 1px solid rgba(34, 197, 94, 0.2); }
+
+        nav button {
+            background: var(--primary);
+            border: none;
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        nav button:hover { background: var(--primary-dark); transform: translateY(-1px); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        /* --- Info Strip --- */
+        .contact-strip {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .strip-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--slate-600);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .strip-item i { color: var(--primary); }
+
+        /* --- App Download Hub --- */
+        .app-hub-section {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .app-hub-title {
+            font-size: 1.25rem;
+            color: var(--slate-900);
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .app-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .app-version-card {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 12px;
+            padding: 1.25rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+        }
+        .app-version-card:hover {
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .app-icon-frame {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        .icon-android { background: #dcfce7; color: #16a34a; }
+        .icon-ios { background: #f1f5f9; color: #000000; }
+        .icon-windows { background: #e0f2fe; color: #0284c7; }
+        
+        .app-info-panel { flex: 1; }
+        .app-info-panel h4 { font-size: 1rem; color: var(--slate-900); margin-bottom: 2px; }
+        .app-info-panel p { font-size: 0.8rem; color: var(--slate-600); }
+
+        .app-action-btn {
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .app-action-btn:hover { background: var(--primary-dark); }
+
+        /* --- Hero Section --- */
+        .hero { text-align: center; padding: 2rem 1rem 4rem; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1.25rem; color: var(--slate-900); font-weight: 800; letter-spacing: -0.025em; }
+        .hero p { color: var(--slate-600); font-size: 1.15rem; max-width: 700px; margin: 0 auto; line-height: 1.6; }
+
+        /* --- Portal Cards --- */
+        .grid-sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        .card {
+            background: white;
+            border: 1px solid var(--slate-200);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .card:hover { 
+            transform: translateY(-8px); 
+            border-color: var(--primary); 
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); 
+        }
+        .card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 1.5rem; }
+        .card h3 { color: var(--slate-900); font-size: 1.25rem; margin-bottom: 0.75rem; font-weight: 700; }
+        .card p { color: var(--slate-600); font-size: 0.9rem; line-height: 1.5; }
+
+        /* --- Dashboard --- */
+        .dashboard {
+            display: none;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--slate-200);
+            margin-top: 1rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+        .dash-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--slate-100);
+        }
+        .dash-title h2 { font-size: 1.5rem; color: var(--slate-900); font-weight: 800; }
+        .dash-title p { color: var(--slate-500); font-size: 0.9rem; margin-top: 4px; }
+
+        .logout-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        .logout-btn:hover { opacity: 0.9; }
+
+        .portal-grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+        }
+        @media (max-width: 1024px) {
+            .portal-grid-layout { grid-template-columns: 1fr; }
+        }
+
+        .panel-box {
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 16px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .panel-box h3 { 
+            color: var(--slate-900); 
+            font-size: 1.1rem; 
+            margin-bottom: 1.25rem; 
+            display: flex; 
+            align-items: center; 
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        /* --- Forms & Inputs --- */
+        .form-group { margin-bottom: 1.25rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--slate-700); font-size: 0.85rem; font-weight: 600; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; 
+            padding: 0.75rem 1rem; 
+            background: white; 
+            border: 1px solid var(--slate-300); 
+            border-radius: 10px; 
+            color: var(--slate-900); 
+            font-size: 0.95rem; 
+            transition: all 0.2s;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { 
+            outline: none; 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+
+        .submit-btn {
+            width: 100%; 
+            padding: 0.8rem; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: 700; 
+            font-size: 0.95rem; 
+            cursor: pointer; 
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .submit-btn:hover { background: var(--primary-dark); }
+        .btn-success { background: var(--success); }
+        .btn-success:hover { background: #15803d; }
+
+        /* --- Tables --- */
+        .table-container { overflow-x: auto; border-radius: 12px; border: 1px solid var(--slate-200); background: white; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { padding: 1rem; text-align: left; border-bottom: 1px solid var(--slate-100); }
+        th { background: var(--slate-50); color: var(--slate-600); font-weight: 600; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.05em; }
+        tr:last-child td { border-bottom: none; }
+        
+        .pdf-link { color: var(--danger); text-decoration: none; font-weight: 600; display: flex; align-items: center; gap: 5px; }
+        .pdf-link:hover { text-decoration: underline; }
+
+        /* --- Forum/Bulletin --- */
+        .forum-msg-stream { max-height: 300px; overflow-y: auto; padding-right: 5px; }
+        .forum-bubble { background: white; padding: 1rem; border-radius: 12px; margin-bottom: 1rem; border: 1px solid var(--slate-200); border-left: 4px solid var(--primary); }
+        .forum-bubble p { color: var(--slate-700); font-size: 0.9rem; line-height: 1.4; }
+        .forum-meta { font-size: 0.75rem; color: var(--slate-400); margin-top: 8px; display: flex; justify-content: space-between; font-weight: 500; }
+
+        /* --- Modals --- */
+        .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.6); backdrop-filter: blur(4px); z-index: 1000; justify-content: center; align-items: center; padding: 1rem; }
+        .modal-content { background: white; padding: 2.5rem; border-radius: 24px; width: 100%; max-width: 400px; position: relative; animation: modalSlide 0.3s ease-out; }
+        @keyframes modalSlide { from { transform: translateY(20px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .close-btn { position: absolute; top: 20px; right: 20px; font-size: 1.25rem; cursor: pointer; color: var(--slate-400); transition: color 0.2s; }
+        .close-btn:hover { color: var(--slate-900); }
+
+        /* --- Footer --- */
+        footer { margin-top: 5rem; padding: 3rem 5%; border-top: 1px solid var(--slate-200); text-align: center; color: var(--slate-500); font-size: 0.9rem; }
+
+        /* --- Admin Editor --- */
+        #appStateTextarea {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            height: 400px;
+            background: #0f172a;
+            color: #38bdf8;
+            line-height: 1.5;
+        }
+
+        /* --- Toast Notification --- */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--slate-900);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 10px;
+            display: none;
+            z-index: 2000;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.2);
+            animation: toastIn 0.3s ease-out;
+        }
+        @keyframes toastIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+    <div class="motion-bg"></div>
+    <div id="toast"></div>
+
+    <header>
+        <div class="logo-area">
+            <img class="school-logo-img" src="https://via.placeholder.com/50" alt="Logo">
+            <div class="logo-text"><i class="fas fa-graduation-cap"></i> <span id="runtimeSchoolName">Ellis Memorial School</span></div>
+        </div>
+        
+        <div class="header-right">
+            <a href="#" id="runtimeWhatsApp" target="_blank" class="social-link-icon"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" id="runtimeFacebook" target="_blank" class="social-link-icon"><i class="fab fa-facebook"></i></a>
+            <a href="#" id="runtimeTikTok" target="_blank" class="social-link-icon"><i class="fab fa-tiktok"></i></a>
+            
+            <div class="network-badge online-mode">
+                <i class="fas fa-circle" style="font-size: 8px;"></i> <span>System Live</span>
+            </div>
+            <nav>
+                <button onclick="openModal('loginModal')">Sign In</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="contact-strip">
+            <a href="tel:+233241234567" id="runtimePhone" class="strip-item"><i class="fas fa-phone-alt"></i> <span>Admin: +233 24 123 4567</span></a>
+            <span class="strip-item"><i class="fas fa-envelope"></i> <span id="runtimeEmail">oakwasi132@gmail.com</span></span>
+            <span class="strip-item"><i class="fas fa-map-marker-alt"></i> Main Campus, Accra</span>
+        </div>
+
+        <!-- Dashboard View -->
+        <div id="dashboardPanel" class="dashboard">
+            <div class="dash-header">
+                <div class="dash-title">
+                    <h2 id="dashTitle">Control Hub</h2>
+                    <p id="dashMeta"></p>
+                </div>
+                <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </div>
+
+            <!-- Staff Workspace -->
+            <div id="staffWorkspace" style="display: none;">
+                <div class="portal-grid-layout">
+                    <div>
+                        <div class="panel-box">
+                            <h3><i class="fas fa-file-pdf"></i> GES Curriculum Repository</h3>
+                            <div class="form-group">
+                                <select id="teacherCurriculumSelector" onchange="renderTeacherCurriculumTable()">
+                                    <option value="nursery_kg">Early Childhood (Nursery - KG 2)</option>
+                                    <option value="lower_primary">Lower Primary (Class 1 - 3)</option>
+                                    <option value="upper_primary">Upper Primary (Class 4 - 6)</option>
+                                    <option value="jhs_tier">Junior High School (JHS 1 - 3)</option>
+                                </select>
+                            </div>
+                            <div class="table-container">
+                                <table id="curriculumTable">
+                                    <thead>
+                                        <tr>
+                                            <th>Subject</th>
+                                            <th>Class Range</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="curriculumTableBody"></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="panel-box">
+                            <h3><i class="fas fa-edit"></i> Grading & Assessment Entry</h3>
+                            <form onsubmit="handleAssessmentDispatch(event)">
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                                    <div class="form-group"><label>Student Name</label><input type="text" placeholder="Emmanuel Mensah" required></div>
+                                    <div class="form-group">
+                                        <label>Class Level</label>
+                                        <select required>
+                                            <option>Nursery</option><option>KG</option><option>Primary</option><option>JHS</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div style="display:grid; grid-template-columns: 1fr 1fr; gap:15px;">
+                                    <div class="form-group"><label>Subject</label><input type="text" placeholder="Integrated Science" required></div>
+                                    <div class="form-group"><label>Mid-Term (40)</label><input type="number" min="0" max="40" required></div>
+                                </div>
+                                <button type="submit" class="submit-btn btn-success"><i class="fas fa-check-circle"></i> Submit Grade</button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <div class="panel-box">
+                        <h3><i class="fas fa-bullhorn"></i> Staff Bulletin</h3>
+                        <div class="forum-msg-stream" id="forumStream">
+                            <div class="forum-bubble">
+                                <p>Welcome to the new administration ecosystem. Please ensure all terminal grades are entered by Friday.</p>
+                                <div class="forum-meta"><span>Admin Office</span><span>10:30 AM</span></div>
+                            </div>
+                        </div>
+                        <div class="form-group"><input type="text" id="forumNewMsg" placeholder="Write a note..."></div>
+                        <button class="submit-btn" onclick="postToStaffForum()"><i class="fas fa-paper-plane"></i> Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Student/Parent Workspace -->
+            <div id="studentParentWorkspace" style="display: none;">
+                <div class="panel-box">
+                    <h3><i class="fas fa-chart-line"></i> Academic Performance Record</h3>
+                    <div class="form-group" style="max-width: 300px;">
+                        <select id="termResultSelector" onchange="loadStudentPerformanceRecords()">
+                            <option value="term1">First Term (1st Term)</option>
+                            <option value="term2">Second Term (2nd Term)</option>
+                            <option value="term3">Third Term (3rd Term)</option>
+                        </select>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Subject</th>
+                                    <th>Mid-Term</th>
+                                    <th>Exam</th>
+                                    <th>Total</th>
+                                    <th>Grade</th>
+                                </tr>
+                            </thead>
+                            <tbody id="resultsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Workspace -->
+            <div id="adminWorkspace" style="display: none;">
+                <div class="panel-box">
+                    <h3><i class="fas fa-cogs"></i> System Configuration (JSON)</h3>
+                    <p style="font-size: 0.85rem; color: var(--slate-600); margin-bottom: 1.5rem;">Directly edit the application state. Changes will persist for this session.</p>
+                    <div class="form-group">
+                        <textarea id="appStateTextarea" spellcheck="false"></textarea>
+                    </div>
+                    <button class="submit-btn btn-success" onclick="saveSystemEditorChanges()">
+                        <i class="fas fa-save"></i> Apply Global Configuration
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Landing View -->
+        <div id="homeContent">
+            <section class="hero">
+                <h1 id="runtimeHeroHeading">Excellence in Education</h1>
+                <p id="runtimeHeroSubtext">A comprehensive digital environment for students, parents, and educators.</p>
+            </section>
+
+            <section class="app-hub-section">
+                <div class="app-hub-title"><i class="fas fa-mobile-alt"></i> Native Platform Suite</div>
+                <div class="app-grid" id="runtimeDownloadGrid"></div>
+            </section>
+
+            <div class="grid-sections">
+                <div class="card" onclick="openModal('loginModal', 'Student')">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>Student Portal</h3>
+                    <p>Access your report cards, eBooks, and academic resources.</p>
+                </div>
+                <div class="card" onclick="openModal('loginModal', 'Parent')">
+                    <i class="fas fa-user-friends"></i>
+                    <h3>Parent Portal</h3>
+                    <p>Track your child's progress and communicate with teachers.</p>
+                </div>
+                <div class="card" onclick="openModal('loginModal', 'Staff')">
+                    <i class="fas fa-user-tie"></i>
+                    <h3>Staff Portal</h3>
+                    <p>Manage curriculum, grading, and internal collaborations.</p>
+                </div>
+                <div class="card" onclick="openModal('loginModal', 'Administrator')">
+                    <i class="fas fa-shield-alt"></i>
+                    <h3>Admin Section</h3>
+                    <p>Configure system-wide settings and user management.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+            <h2 style="margin-bottom: 0.5rem; font-weight: 800;">Portal Sign In</h2>
+            <p style="color: var(--slate-500); font-size: 0.9rem; margin-bottom: 2rem;">Enter your credentials to access the portal.</p>
+            <form onsubmit="handlePortalAuth(event)">
+                <div class="form-group">
+                    <label>Portal Role</label>
+                    <select id="portalRole" required>
+                        <option value="Student">Student</option>
+                        <option value="Parent">Parent</option>
+                        <option value="Staff">Staff</option>
+                        <option value="Administrator">Administrator</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Email Address</label><input type="email" id="loginEmail" placeholder="oakwasi132@gmail.com" required></div>
+                <div class="form-group"><label>Access Key</label><input type="password" id="loginPassword" placeholder="••••••••" required></div>
+                <button type="submit" class="submit-btn">Authorize Access</button>
+            </form>
+            <div style="margin-top: 1.5rem; font-size: 0.75rem; color: var(--slate-500); background: var(--slate-50); padding: 1rem; border-radius: 12px;">
+                <strong>Dev Credentials:</strong><br>
+                User: oakwasi132@gmail.com<br>
+                Pass: 053966Km
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 <span id="runtimeFooterName">Ellis Memorial School</span>. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        // --- State Management ---
+        let state = {
+            schoolMetaData: {
+                name: "Ellis Memorial School",
+                phone: "+233 24 123 4567",
+                email: "oakwasi132@gmail.com",
+                heroHeading: "Nurturing Excellence & Character",
+                heroSubtext: "Welcome to Ellis Memorial School's Interactive Digital Ecosystem. Access Student profiles, Parent resources, Staff assets, and native environment workspace build layouts.",
+                socials: {
+                    whatsapp: "https://wa.me/233241234567",
+                    facebook: "https://facebook.com/ellismemorialschool",
+                    tiktok: "https://tiktok.com/@ellismemorialschool"
+                }
+            },
+            nativeDownloads: [
+                { id: "android", title: "Android Build", version: "v2.4.1 Stable (.apk)", meta: "18.4 MB", actionLabel: "Download APK", iconClass: "fab fa-android icon-android" },
+                { id: "ios", title: "iOS Version", version: "App Store Package", meta: "iOS 15+", actionLabel: "View on Store", iconClass: "fab fa-apple icon-ios" },
+                { id: "windows", title: "Windows Suite", version: "Desktop Suite (.msi)", meta: "42.1 MB", actionLabel: "Download MSI", iconClass: "fab fa-windows icon-windows" }
+            ]
+        };
+
+        const AUTH = { uid: "oakwasi132@gmail.com", pass: "053966Km" };
+
+        const CURRICULUM_DB = {
+            nursery_kg: [{ subject: "Early Childhood Framework", class: "Nursery - KG 2", file: "GES_Early_Childhood.pdf" }],
+            lower_primary: [{ subject: "Mathematics B1-B3", class: "Class 1 - 3", file: "GES_Primary_Maths.pdf" }],
+            upper_primary: [{ subject: "Mathematics B4-B6", class: "Class 4 - 6", file: "GES_Upper_Maths.pdf" }],
+            jhs_tier: [{ subject: "Integrated Science", class: "JHS 1 - 3", file: "GES_JHS_Science.pdf" }]
+        };
+
+        const PERFORMANCE_DB = {
+            term1: [
+                { subj: "English Language", mid: 34, exam: 52, grade: "A" },
+                { subj: "Mathematics", mid: 30, exam: 48, grade: "B" }
+            ],
+            term2: [
+                { subj: "English Language", mid: 36, exam: 55, grade: "A" }
+            ],
+            term3: []
+        };
+
+        // --- Core Functions ---
+        function showToast(msg) {
+            const t = document.getElementById('toast');
+            t.innerText = msg;
+            t.style.display = 'block';
+            setTimeout(() => t.style.display = 'none', 3000);
+        }
+
+        function init() {
+            // Try loading from localStorage
+            const saved = localStorage.getItem('school_state');
+            if (saved) state = JSON.parse(saved);
+            renderUI();
+        }
+
+        function renderUI() {
+            const meta = state.schoolMetaData;
+            document.getElementById('runtimeSchoolName').innerText = meta.name;
+            document.getElementById('runtimeFooterName').innerText = meta.name;
+            document.getElementById('runtimeHeroHeading').innerText = meta.heroHeading;
+            document.getElementById('runtimeHeroSubtext').innerText = meta.heroSubtext;
+            
+            const phoneEl = document.getElementById('runtimePhone');
+            phoneEl.href = "tel:" + meta.phone.replace(/\s+/g, '');
+            phoneEl.querySelector('span').innerText = `Admin: ${meta.phone}`;
+            
+            document.getElementById('runtimeEmail').innerText = meta.email;
+            document.getElementById('runtimeWhatsApp').href = meta.socials.whatsapp;
+            document.getElementById('runtimeFacebook').href = meta.socials.facebook;
+            document.getElementById('runtimeTikTok').href = meta.socials.tiktok;
+
+            let downloadHtml = "";
+            state.nativeDownloads.forEach(app => {
+                downloadHtml += `
+                    <div class="app-version-card">
+                        <div class="app-icon-frame ${app.iconClass.split(' ').pop()}"><i class="${app.iconClass}"></i></div>
+                        <div class="app-info-panel">
+                            <h4>${app.title}</h4>
+                            <p>${app.version}</p>
+                            <p style="font-size:0.7rem; color:var(--slate-400);">${app.meta}</p>
+                        </div>
+                        <a href="#" class="app-action-btn" onclick="showToast('Starting download for ${app.title}...')"><i class="fas fa-download"></i></a>
+                    </div>`;
+            });
+            document.getElementById('runtimeDownloadGrid').innerHTML = downloadHtml;
+        }
+
+        function handlePortalAuth(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const pass = document.getElementById('loginPassword').value;
+            const role = document.getElementById('portalRole').value;
+
+            if (email === AUTH.uid && pass === AUTH.pass) {
+                closeModal('loginModal');
+                showDashboard(role, email);
+            } else {
+                showToast("Invalid credentials!");
+            }
+        }
+
+        function showDashboard(role, user) {
+            document.getElementById('homeContent').style.display = 'none';
+            document.getElementById('dashboardPanel').style.display = 'block';
+            document.getElementById('dashTitle').innerText = `${role} Portal`;
+            document.getElementById('dashMeta').innerText = `Signed in as: ${user}`;
+
+            // Hide all workspaces first
+            ['staffWorkspace', 'studentParentWorkspace', 'adminWorkspace'].forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+
+            if (role === 'Staff') {
+                document.getElementById('staffWorkspace').style.display = 'block';
+                renderTeacherCurriculumTable();
+            } else if (role === 'Student' || role === 'Parent') {
+                document.getElementById('studentParentWorkspace').style.display = 'block';
+                loadStudentPerformanceRecords();
+            } else if (role === 'Administrator') {
+                document.getElementById('adminWorkspace').style.display = 'block';
+                document.getElementById('appStateTextarea').value = JSON.stringify(state, null, 4);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderTeacherCurriculumTable() {
+            const key = document.getElementById('teacherCurriculumSelector').value;
+            const data = CURRICULUM_DB[key] || [];
+            const tbody = document.getElementById('curriculumTableBody');
+            tbody.innerHTML = data.map(item => `
+                <tr>
+                    <td><strong>${item.subject}</strong></td>
+                    <td>${item.class}</td>
+                    <td><a href="#" class="pdf-link" onclick="showToast('Opening ${item.file}...')"><i class="fas fa-file-pdf"></i> PDF</a></td>
+                </tr>
+            `).join('');
+        }
+
+        function loadStudentPerformanceRecords() {
+            const term = document.getElementById('termResultSelector').value;
+            const records = PERFORMANCE_DB[term] || [];
+            const tbody = document.getElementById('resultsTableBody');
+            
+            if (records.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:var(--slate-400);">No records found for this term.</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = records.map(r => `
+                <tr>
+                    <td><strong>${r.subj}</strong></td>
+                    <td>${r.mid}</td>
+                    <td>${r.exam}</td>
+                    <td>${r.mid + r.exam}</td>
+                    <td><span style="font-weight:700; color:var(--primary);">${r.grade}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function saveSystemEditorChanges() {
+            try {
+                const newData = JSON.parse(document.getElementById('appStateTextarea').value);
+                state = newData;
+                localStorage.setItem('school_state', JSON.stringify(state));
+                renderUI();
+                showToast("System configuration updated successfully!");
+            } catch (e) {
+                showToast("Error: Invalid JSON format.");
+            }
+        }
+
+        function postToStaffForum() {
+            const input = document.getElementById('forumNewMsg');
+            if (!input.value.trim()) return;
+            
+            const div = document.createElement('div');
+            div.className = 'forum-bubble';
+            div.innerHTML = `
+                <p>${input.value}</p>
+                <div class="forum-meta"><span>You</span><span>Just Now</span></div>
+            `;
+            document.getElementById('forumStream').prepend(div);
+            input.value = '';
+            showToast("Bulletin posted.");
+        }
+
+        function handleAssessmentDispatch(e) {
+            e.preventDefault();
+            showToast("Grade submitted successfully.");
+            e.target.reset();
+        }
+
+        function openModal(id, role = null) {
+            document.getElementById(id).style.display = 'flex';
+            if (role) document.getElementById('portalRole').value = role;
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        function logout() {
+            window.location.reload();
+        }
+
+        window.onload = init;
+    </script>
+</body>
+</html>
